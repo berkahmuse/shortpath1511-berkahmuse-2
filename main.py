@@ -43,20 +43,23 @@ def solve(data):
         heap = [(0, source)]
         push = heappush
         pop = heappop
+        dist_local = dist
+        adj_local = adj
+        touched_append = touched.append
         while heap:
             d, u = pop(heap)
-            if d != dist[u]:
+            if d != dist_local[u]:
                 continue
             if u in targets:
                 remaining -= 1
                 if remaining == 0:
                     break
-            for v, w in adj[u]:
+            for v, w in adj_local[u]:
                 nd = d + w
-                if nd < dist[v]:
-                    if dist[v] == INF:
-                        touched.append(v)
-                    dist[v] = nd
+                if nd < dist_local[v]:
+                    if dist_local[v] == INF:
+                        touched_append(v)
+                    dist_local[v] = nd
                     push(heap, (nd, v))
         for t, i in asks:
             d = dist[t]
